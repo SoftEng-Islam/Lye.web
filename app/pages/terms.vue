@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Terms & Conditions - Lye.web',
+	title: 'Terms & Conditions',
 	ogTitle: 'Terms & Conditions - Lye.web',
 	description:
 		'Terms and conditions for using Lye.web soap making calculator. Educational purposes only - users are responsible for verifying all calculations.',

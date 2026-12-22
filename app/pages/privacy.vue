@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Privacy Policy - Lye.web',
+	title: 'Privacy Policy',
 	ogTitle: 'Privacy Policy - Lye.web',
 	description:
 		'Lye.web privacy policy. Learn how we collect, use, and protect your personal data when you use our soap making calculator.',

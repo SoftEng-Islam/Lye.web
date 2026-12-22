@@ -14,6 +14,26 @@ html {
 	@apply bg-primary/40 text-primary-foreground;
 }
 
+/* Skip-to-content link: hidden until focused */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 100;
+	padding: 0.75rem 1.25rem;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font-weight: 700;
+	font-size: 0.875rem;
+	border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus-visible {
+	left: 0;
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
 @theme inline {
 	--font-heading: var(--font-sans);
 }
@@ -149,6 +169,7 @@ html {
    ============================================================ */
 
 .ps {
+	position: relative;
 	overflow: hidden !important;
 	overflow-anchor: none;
 	-ms-overflow-style: none;
@@ -293,6 +314,14 @@ html {
 
 .lye-container .lyeWidget .lye-head {
 	@apply absolute z-10 px-5 flex items-center justify-between -top-5 left-1/2 -translate-x-1/2 w-[90%] h-11 rounded-2xl shadow-lg;
+	background-image: linear-gradient(
+		135deg,
+		var(--primary) 0%,
+		color-mix(in oklab, var(--primary) 55%, black) 100%
+	);
+	box-shadow:
+		0 10px 30px -10px color-mix(in oklab, var(--primary) 55%, transparent),
+		0 4px 12px rgb(0 0 0 / 0.15);
 }
 
 .lye-container .lyeWidget .lye-head span.lye-label {

@@ -14,8 +14,8 @@ const emit = defineEmits(['close'])
 				<h2 class="text-2xl font-black text-zinc-800 dark:text-white">Navigation</h2>
 			</div>
 			<button
-				@click="emit('close')"
 				class="w-12 h-12 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 flex items-center justify-center text-zinc-500 hover:text-amber-500 transition-colors"
+				@click="emit('close')"
 			>
 				<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -36,6 +36,22 @@ const emit = defineEmits(['close'])
 			<NuxtLink to="/calculator" class="mobile-nav-link" @click="emit('close')">
 				<span class="icon">⚖️</span>
 				<span class="label">Calculator</span>
+				<svg class="w-5 h-5 ml-auto opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+				</svg>
+			</NuxtLink>
+
+			<NuxtLink to="/oils" class="mobile-nav-link" @click="emit('close')">
+				<span class="icon">🧴</span>
+				<span class="label">Oils Database</span>
+				<svg class="w-5 h-5 ml-auto opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+				</svg>
+			</NuxtLink>
+
+			<NuxtLink to="/guides" class="mobile-nav-link" @click="emit('close')">
+				<span class="icon">📖</span>
+				<span class="label">Guides</span>
 				<svg class="w-5 h-5 ml-auto opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 				</svg>

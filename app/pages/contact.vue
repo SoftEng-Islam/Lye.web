@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Contact Us - Lye.web',
+	title: 'Contact Us',
 	ogTitle: 'Contact Us - Lye.web Soap Making Calculator',
 	description:
 		'Get in touch with the Lye.web team. Have questions about soap making, feedback, or need help with the calculator?',

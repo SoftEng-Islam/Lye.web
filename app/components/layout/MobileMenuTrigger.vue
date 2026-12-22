@@ -18,6 +18,9 @@ watch(isOpen, (val) => {
 		<!-- Trigger Button -->
 		<button
 			@click="isOpen = true"
+			:aria-expanded="isOpen"
+			aria-controls="mobile-nav-menu"
+			aria-label="Open navigation menu"
 			class="lg:hidden w-10 h-10 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center gap-1.5 transition-all hover:bg-black/10 dark:hover:bg-white/10 group"
 		>
 			<div
@@ -48,6 +51,10 @@ watch(isOpen, (val) => {
 					>
 						<div
 							v-if="isOpen"
+							id="mobile-nav-menu"
+							role="dialog"
+							aria-modal="true"
+							aria-label="Navigation menu"
 							class="absolute right-0 top-0 bottom-0 w-full sm:w-[400px] h-full bg-white dark:bg-zinc-950 shadow-2xl p-8 border-l border-white/5"
 						>
 							<MobileMenuContent @close="isOpen = false" />

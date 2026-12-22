@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useOilStore } from '~/stores/calculator'
-import type { Oil } from '~/stores/calculator'
 
 const OilStore = useOilStore()
 const { Oils } = storeToRefs(OilStore)
@@ -17,7 +16,7 @@ const filteredOils = computed(() =>
 <template>
 	<!-- Oils list Section -->
 	<div class="lyeWidget group/widget">
-		<div class="lye-head shadow-purple-500/20 bg-linear-to-br from-fuchsia-500/90 to-purple-600/90">
+		<div class="lye-head">
 			<span class="lye-label">All Oils</span>
 			<button
 				v-tippy="{ content: 'Search and add oils to your recipe. Double click to add.' }"
@@ -30,7 +29,7 @@ const filteredOils = computed(() =>
 		<!-- Search -->
 		<div class="relative w-full px-2 mb-4">
 			<div
-				class="flex items-center w-full px-4 h-11 rounded-2xl bg-white/5 border border-white/10 focus-within:border-purple-500/50 focus-within:bg-white/10 transition-all shadow-inner shadow-black/10"
+				class="flex items-center w-full px-4 h-11 rounded-2xl bg-white/5 border border-white/10 focus-within:border-primary/50 focus-within:bg-white/10 transition-all shadow-inner shadow-black/10"
 			>
 				<svg
 					class="w-5 h-5 text-zinc-500 mr-3"
@@ -51,13 +50,14 @@ const filteredOils = computed(() =>
 					class="w-full bg-transparent outline-none text-sm font-medium text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-500"
 					type="text"
 					placeholder="Search oils..."
+					aria-label="Search oils"
 				/>
 			</div>
 		</div>
 
 		<!-- Oils -->
 		<div class="OilsList w-full grow h-72 overflow-hidden rounded-2xl bg-black/5 dark:bg-white/5 border border-white/5">
-			<PerfectScrollbar class="h-full w-full">
+			<PerfectScrollbar class="h-full w-full" :wheel-propagation="false">
 				<TransitionGroup
 					enter-active-class="animate__animated animate__fadeInUp animate__faster"
 					leave-active-class="animate__animated animate__fadeOutDown animate__faster"
@@ -65,16 +65,17 @@ const filteredOils = computed(() =>
 					class="p-2 space-y-2"
 				>
 					<li
-						v-for="Oil in filteredOils"
-						:key="Oil.Name"
-						class="p-3 rounded-xl flex items-center gap-3 bg-white/5 border border-white/5 hover:border-purple-500/30 hover:bg-white/10 cursor-pointer transition-all group/item shadow-sm"
-						@click="OilStore.showTheInfo(Oil)"
-						@dblclick="OilStore.ClickedOil(Oil)"
+						v-for="oil in filteredOils"
+						:key="oil.Name"
+						class="p-3 rounded-xl flex items-center gap-3 bg-white dark:bg-white/5 border border-black/10 dark:border-white/5 shadow-lg dark:shadow-sm hover:border-primary/40 hover:bg-white dark:hover:bg-white/10 hover:shadow-xl dark:hover:shadow-md cursor-pointer transition-all group/item"
+						@click="OilStore.showTheInfo(oil)"
+						@dblclick="OilStore.ClickedOil(oil)"
 					>
 						<button
 							type="button"
-							class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-500/10 text-purple-600 dark:text-purple-400 group-hover/item:bg-purple-500 group-hover/item:text-white transition-all shadow-inner"
-							@click.stop="OilStore.ClickedOil(Oil)"
+							:aria-label="`Add ${oil.Name} to recipe`"
+							class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground transition-all shadow-inner"
+							@click.stop="OilStore.ClickedOil(oil)"
 						>
 							<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path
@@ -85,7 +86,7 @@ const filteredOils = computed(() =>
 								/>
 							</svg>
 						</button>
-						<span class="text-sm font-medium text-zinc-800 dark:text-zinc-200 grow">{{ Oil.Name }}</span>
+						<span class="text-sm font-medium text-zinc-800 dark:text-zinc-200 grow">{{ oil.Name }}</span>
 						<div class="opacity-0 group-hover/item:opacity-100 transition-opacity">
 							<svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path
@@ -104,25 +105,21 @@ const filteredOils = computed(() =>
 </template>
 
 <style scoped>
-.OilsList .ps .ps__rail-y {
-	left: 0;
-}
-
-.OilsList .ps .ps__rail-x,
-.OilsList .ps .ps__rail-y,
-.OilsList .ps .ps__rail-x:hover,
-.OilsList .ps .ps__rail-y:hover,
-.OilsList .ps .ps__rail-x:focus,
-.OilsList .ps .ps__rail-y:focus,
-.OilsList .ps .ps__rail-x.ps--clicking,
-.OilsList .ps .ps__rail-y.ps--clicking {
+.OilsList :deep(.ps .ps__rail-x),
+.OilsList :deep(.ps .ps__rail-y),
+.OilsList :deep(.ps .ps__rail-x:hover),
+.OilsList :deep(.ps .ps__rail-y:hover),
+.OilsList :deep(.ps .ps__rail-x:focus),
+.OilsList :deep(.ps .ps__rail-y:focus),
+.OilsList :deep(.ps .ps__rail-x.ps--clicking),
+.OilsList :deep(.ps .ps__rail-y.ps--clicking) {
 	background-color: transparent !important;
 	opacity: 1;
 }
 
-.OilsList .ps .ps__thumb-y {
+.OilsList :deep(.ps .ps__thumb-y) {
 	width: 6px;
-	background-color: rgba(168, 85, 247, 0.4) !important;
+	background-color: color-mix(in oklab, var(--primary) 45%, transparent) !important;
 	border-radius: 10px;
 }
 </style>

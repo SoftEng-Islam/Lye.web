@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Soap Making Calculator | Lye Calculator - Lye.web',
+	title: 'Soap Making Calculator',
 	ogTitle: 'Lye Calculator - Calculate Lye & Water for Soap Making',
 	description:
 		'Calculate the precise amount of lye and water needed for your soap recipes. Free online soap making calculator with superfat control, NaOH/KOH support, and detailed soap properties.',

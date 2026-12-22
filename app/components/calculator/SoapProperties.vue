@@ -40,7 +40,7 @@ const satUnsat = 'Empty'
 
 <template>
 	<div class="lyeWidget group/soap">
-		<div class="lye-head bg-linear-to-br from-pink-400 to-rose-600 shadow-rose-500/20">
+		<div class="lye-head">
 			<span class="lye-label">Soap Bar Quality</span>
 			<button v-tippy="{ content: 'Predicted quality of the finished soap bar.' }" class="lye-help">?</button>
 		</div>

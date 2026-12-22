@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Safety & Disclaimer - Lye.web',
+	title: 'Safety & Disclaimer',
 	ogTitle: 'Safety & Disclaimer - Lye.web',
 	description:
 		'Essential safety information for working with lye. Learn about required PPE, workspace safety, and first aid procedures for soap making.',

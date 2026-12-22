@@ -49,9 +49,9 @@ const dismiss = () => {
 						</div>
 
 						<div class="flex-1">
-							<h3 class="text-lg md:text-xl font-black text-amber-900 dark:text-amber-100 mb-1">
+							<h2 class="text-lg md:text-xl font-black text-amber-900 dark:text-amber-100 mb-1">
 								Safety &amp; Legal Disclaimer
-							</h3>
+							</h2>
 							<p class="text-sm md:text-base font-bold text-amber-800 dark:text-amber-200 leading-relaxed">
 								This calculator is for <span class="underline decoration-2">educational purposes only</span>.
 								Working with lye requires proper safety equipment and knowledge.
@@ -73,7 +73,11 @@ const dismiss = () => {
 
 				<!-- Expandable Details -->
 				<div class="mt-6 pt-6 border-t border-amber-500/20 dark:border-amber-500/10">
-					<button @click="isExpanded = !isExpanded" class="w-full flex items-center justify-between group">
+					<button
+						@click="isExpanded = !isExpanded"
+						:aria-expanded="isExpanded"
+						class="w-full flex items-center justify-between group"
+					>
 						<span
 							class="text-sm font-bold text-amber-800 dark:text-amber-200 group-hover:text-amber-900 dark:group-hover:text-amber-100 transition-colors"
 						>
@@ -106,7 +110,7 @@ const dismiss = () => {
 											d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
 										/>
 									</svg>
-									<h4 class="font-black text-base text-amber-900 dark:text-amber-100">Safety Requirements</h4>
+									<h3 class="font-black text-base text-amber-900 dark:text-amber-100">Safety Requirements</h3>
 								</div>
 								<ul class="space-y-2 ml-2 list-none">
 									<li class="flex items-start gap-2">
@@ -149,7 +153,7 @@ const dismiss = () => {
 											d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
 										/>
 									</svg>
-									<h4 class="font-black text-base text-amber-900 dark:text-amber-100">Accuracy &amp; Responsibility</h4>
+									<h3 class="font-black text-base text-amber-900 dark:text-amber-100">Accuracy &amp; Responsibility</h3>
 								</div>
 								<ul class="space-y-2 ml-2 list-none">
 									<li class="flex items-start gap-2">
@@ -185,7 +189,7 @@ const dismiss = () => {
 											d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"
 										/>
 									</svg>
-									<h4 class="font-black text-base text-amber-900 dark:text-amber-100">Units &amp; Assumptions</h4>
+									<h3 class="font-black text-base text-amber-900 dark:text-amber-100">Units &amp; Assumptions</h3>
 								</div>
 								<ul class="space-y-2 ml-2 list-none">
 									<li class="flex items-start gap-2">
@@ -218,7 +222,7 @@ const dismiss = () => {
 											d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
 										/>
 									</svg>
-									<h4 class="font-black text-base text-red-700 dark:text-red-400">No Liability</h4>
+									<h3 class="font-black text-base text-red-700 dark:text-red-400">No Liability</h3>
 								</div>
 								<p class="text-sm font-bold text-red-700 dark:text-red-400 leading-relaxed">
 									Lye.web and its creators assume <strong>no liability</strong> for misuse, incorrect results,

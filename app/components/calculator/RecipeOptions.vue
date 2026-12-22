@@ -150,6 +150,7 @@ const lyeOptions = [
 						v-model.number="OilStore.headerOptions.lyePurity"
 						@change="OilStore.calcLye()"
 						class="custom-range accent-blue-500"
+						aria-label="Lye purity percentage"
 					/>
 				</div>
 			</div>
@@ -187,6 +188,7 @@ const lyeOptions = [
 							<input
 								type="number"
 								readonly
+								aria-label="Total oil weight"
 								class="w-full bg-transparent text-2xl font-black text-emerald-600 dark:text-emerald-400 outline-none"
 								v-model.number.trim="OilStore.RecipeTotal.weightOils"
 							/>
@@ -197,6 +199,7 @@ const lyeOptions = [
 						<select
 							name="weightOilsUnit"
 							id="weightOilsUnit"
+							aria-label="Oil weight unit"
 							class="custom-select border-emerald-500/20 group-hover:border-emerald-500/50"
 						>
 							<option value="Grams" selected>Grams (g)</option>
@@ -256,7 +259,7 @@ const lyeOptions = [
 							<span class="text-[10px] font-black text-zinc-400 uppercase mt-1">Water : Oils</span>
 							<span class="text-sm font-black text-sky-500">{{ waterPerOils }}%</span>
 						</div>
-						<input type="range" min="20" max="40" v-model.number="waterPerOils" class="custom-range accent-sky-500" />
+						<input type="range" min="20" max="40" v-model.number="waterPerOils" class="custom-range accent-sky-500" aria-label="Water as percentage of oils" />
 					</div>
 
 					<!-- Option 1: Lye Concentration -->
@@ -272,7 +275,7 @@ const lyeOptions = [
 							<span class="text-[10px] font-black text-zinc-400 uppercase mt-1">Lye Concentration</span>
 							<span class="text-sm font-black text-sky-500">{{ lyeCon }}%</span>
 						</div>
-						<input type="range" min="20" max="50" v-model.number="lyeCon" class="custom-range accent-sky-500" />
+						<input type="range" min="20" max="50" v-model.number="lyeCon" class="custom-range accent-sky-500" aria-label="Lye concentration percentage" />
 					</div>
 
 					<!-- Option 2: Ratio -->
@@ -286,11 +289,11 @@ const lyeOptions = [
 					>
 						<div class="flex flex-col gap-1">
 							<span class="text-[8px] font-black text-black dark:text-white uppercase text-center">Water Ratio</span>
-							<input class="ratio-input text-black dark:text-white border-sky-500/20" type="number" v-model.number="waterRatio" />
+							<input class="ratio-input text-black dark:text-white border-sky-500/20" type="number" v-model.number="waterRatio" aria-label="Water ratio" />
 						</div>
 						<div class="flex flex-col gap-1">
 							<span class="text-[8px] font-black text-black dark:text-white uppercase text-center">Lye Ratio</span>
-							<input class="ratio-input text-black dark:text-white border-sky-500/20" type="number" v-model.number="lyeRatio" />
+							<input class="ratio-input text-black dark:text-white border-sky-500/20" type="number" v-model.number="lyeRatio" aria-label="Lye ratio" />
 						</div>
 					</div>
 				</div>
@@ -326,7 +329,7 @@ const lyeOptions = [
 							<span class="text-[10px] font-black text-orange-400 uppercase mt-1">Super Fat</span>
 							<span class="text-sm font-black text-orange-500">{{ SetSuperFat }}%</span>
 						</div>
-						<input type="range" min="0" max="20" v-model.number="SetSuperFat" class="custom-range accent-orange-500" />
+						<input type="range" min="0" max="20" v-model.number="SetSuperFat" class="custom-range accent-orange-500" aria-label="Superfat percentage" />
 					</div>
 
 					<div class="space-y-3 pt-4 border-t border-white/5">
@@ -337,6 +340,7 @@ const lyeOptions = [
 									class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-lg font-black text-fuchsia-500 outline-none focus:ring-2 ring-fuchsia-500/20 transition-all"
 									type="number"
 									v-model.number="SetFragrance"
+									aria-label="Fragrance amount"
 								/>
 							</div>
 							<div

@@ -9,7 +9,6 @@ import GetStartedButton from './GetStartedButton.vue'
 
 <template>
 	<header
-		tabindex="1"
 		class="fixed z-50 w-full top-0 left-0 h-(--header-height) backdrop-blur-2xl bg-white/70 dark:bg-zinc-950/70 border-b border-black/5 dark:border-white/5 px-4 md:px-8 flex items-center transition-all duration-500 shadow-[0_1px_30px_rgba(0,0,0,0.03)] dark:shadow-none"
 	>
 		<!-- Glass Highlight Top -->

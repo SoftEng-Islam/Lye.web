@@ -45,26 +45,26 @@ import DonationButton from './DonationButton.vue'
 
 				<!-- Links Columns -->
 				<div class="flex flex-col gap-6">
-					<h4 class="footer-heading">Application</h4>
+					<h2 class="footer-heading">Application</h2>
 					<ul class="flex flex-col gap-3">
 						<li><NuxtLink to="/" class="footer-link">Home</NuxtLink></li>
 						<li><NuxtLink to="/calculator" class="footer-link">Calculator</NuxtLink></li>
-						<li><NuxtLink to="/calculator" class="footer-link">Search Oils</NuxtLink></li>
+						<li><NuxtLink to="/oils" class="footer-link">Oils Database</NuxtLink></li>
 					</ul>
 				</div>
 
 				<div class="flex flex-col gap-6">
-					<h4 class="footer-heading">Resources</h4>
+					<h2 class="footer-heading">Resources</h2>
 					<ul class="flex flex-col gap-3">
 						<li><NuxtLink to="/how-to-use" class="footer-link">How to Use</NuxtLink></li>
 						<li><NuxtLink to="/affiliate-resources" class="footer-link">Affiliate Resources</NuxtLink></li>
-						<li><NuxtLink to="/blog" class="footer-link">Blog</NuxtLink></li>
+						<li><NuxtLink to="/guides" class="footer-link">Guides</NuxtLink></li>
 						<li><NuxtLink to="/#faq-section" class="footer-link">FAQ</NuxtLink></li>
 					</ul>
 				</div>
 
 				<div class="flex flex-col gap-6">
-					<h4 class="footer-heading">Legal</h4>
+					<h2 class="footer-heading">Legal</h2>
 					<ul class="flex flex-col gap-3">
 						<li><NuxtLink to="/privacy" class="footer-link">Privacy Policy</NuxtLink></li>
 						<li><NuxtLink to="/terms" class="footer-link">Terms & Conditions</NuxtLink></li>

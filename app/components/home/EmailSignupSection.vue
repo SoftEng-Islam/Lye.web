@@ -31,7 +31,7 @@ const handleSubmit = async () => {
 
 		isSubmitted.value = true
 		email.value = ''
-	} catch (err) {
+	} catch {
 		error.value = 'Something went wrong. Please try again.'
 	} finally {
 		isSubmitting.value = false
@@ -58,6 +58,7 @@ const handleSubmit = async () => {
 						v-model="email"
 						type="email"
 						placeholder="Enter your email"
+						aria-label="Email address"
 						required
 						class="flex-1 px-5 py-4 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-ring font-bold transition-all"
 					/>

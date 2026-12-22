@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'About Lye.web - Soap Making Calculator',
+	title: 'About Soap Making Calculator',
 	ogTitle: 'About Lye.web - Free Soap Making Calculator',
 	description:
 		'Learn about Lye.web, a free and open-source soap making calculator designed to help soap makers of all levels create safe and accurate recipes.',

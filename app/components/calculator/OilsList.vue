@@ -16,7 +16,7 @@ const EmptyAddedOilsList = computed(
 <template>
 	<!-- The Added Oils -->
 	<div class="lyeWidget group/added">
-		<div class="lye-head bg-linear-to-br from-emerald-400 to-green-600 shadow-emerald-500/20">
+		<div class="lye-head">
 			<span class="lye-label">Added Oils</span>
 			<button v-tippy="{ content: 'Manage the oils in your recipe.' }" class="lye-help">?</button>
 		</div>

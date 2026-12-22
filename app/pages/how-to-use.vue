@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'How to Use the Calculator - Lye.web',
+	title: 'How to Use the Calculator',
 	ogTitle: 'How to Use the Calculator - Lye.web',
 	description:
 		'Step-by-step guide on how to use the Lye.web soap making calculator. Learn about units, lye types, oils, concentration, and superfat.',

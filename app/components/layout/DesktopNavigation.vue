@@ -5,6 +5,8 @@
 	<nav class="hidden md:flex items-center gap-8 h-full justify-center mx-auto">
 		<NuxtLink to="/" class="nav-link">Home</NuxtLink>
 		<NuxtLink to="/calculator" class="nav-link">Calculator</NuxtLink>
+		<NuxtLink to="/oils" class="nav-link">Oils</NuxtLink>
+		<NuxtLink to="/guides" class="nav-link">Guides</NuxtLink>
 	</nav>
 </template>
 
@@ -12,7 +14,12 @@
 @reference '../../assets/css/tailwind.css';
 
 .nav-link {
-	@apply relative text-[11px] font-black text-zinc-500 dark:text-zinc-500 transition-all duration-300 uppercase tracking-[0.2em] py-2;
+	@apply relative text-[11px] font-black text-zinc-500 dark:text-zinc-500 transition-all duration-300 uppercase tracking-[0.2em] py-2 px-3 rounded-xl;
+}
+
+.nav-link:hover,
+.nav-link.router-link-active {
+	background-color: color-mix(in oklab, var(--primary) 12%, transparent);
 }
 
 .nav-link:hover {

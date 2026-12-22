@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Cookie Policy - Lye.web',
+	title: 'Cookie Policy',
 	ogTitle: 'Cookie Policy - Lye.web',
 	description:
 		'Lye.web cookie policy. Learn how we use cookies to save preferences and understand site usage.',

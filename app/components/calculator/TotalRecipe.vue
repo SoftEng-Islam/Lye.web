@@ -35,7 +35,7 @@ const items = computed(() => [
 
 <template>
 	<div class="lyeWidget group/total">
-		<div class="lye-head bg-linear-to-br from-sky-400 to-blue-600 shadow-blue-500/20">
+		<div class="lye-head">
 			<span class="lye-label">Recipe Summary</span>
 			<button v-tippy="{ content: 'Final weights of all components in your soap.' }" class="lye-help">?</button>
 		</div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Lye.web - Soap Making Calculator',
+	title: 'Soap Making Calculator',
 	ogTitle: 'Lye.web - Free Online Soap Making Calculator',
 	description:
 		'Lye.web is a free, lightweight, client-side web application that helps soap makers calculate the amount of lye and water needed for their soap recipes. Make soap safely and accurately.',

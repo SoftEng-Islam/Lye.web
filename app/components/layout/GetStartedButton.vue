@@ -6,7 +6,7 @@ const route = useRoute()
 	<NuxtLink
 		v-if="route.name === 'home'"
 		to="/calculator"
-		class="group/gs relative h-10 px-6 rounded-full overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95 flex items-center justify-center bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-lg hover:shadow-primary/40"
+		class="group/gs relative h-10 px-6 rounded-full overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95 flex items-center justify-center bg-primary text-primary-foreground shadow-lg hover:shadow-primary/40"
 	>
 		<!-- Animated Gradient Core -->
 		<div class="absolute inset-0 bg-gradient-to-r from-transparent via-glow to-transparent opacity-0 group-hover/gs:opacity-20 transition-opacity duration-700" />

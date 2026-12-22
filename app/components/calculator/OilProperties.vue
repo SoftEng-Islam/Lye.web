@@ -42,7 +42,7 @@ aryRanges[17] = 'Empty'
 <template>
 	<!-- Info Section -->
 	<div class="lyeWidget group/properties">
-		<div class="lye-head bg-linear-to-br from-amber-400 to-orange-500 shadow-amber-500/20">
+		<div class="lye-head">
 			<span class="lye-label truncate max-w-[80%]">{{ OilProperties.Name || 'Properties' }}</span>
 			<button class="lye-help" v-tippy="{ content: 'Chemical properties of the selected oil.' }">?</button>
 		</div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-	title: 'Affiliate Resources - Lye.web',
+	title: 'Affiliate Resources',
 	ogTitle: 'Affiliate Resources - Lye.web',
 	description:
 		'Recommended soap making resources including safety gear, equipment, and ingredients. Some links are affiliate links that help support this free calculator.',
