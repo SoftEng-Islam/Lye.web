@@ -14,14 +14,11 @@ export default defineNuxtConfig({
 	runtimeConfig: {
 		public: {
 			siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-			storeProfile: process.env.STORE_PROFILE || 'shoes',
-			phoneResetEnabled: process.env.PASSWORD_RESET_PHONE_ENABLED === 'true',
 		},
 	},
 
 	modules: [
-		// Order matters: i18n and SEO (which includes the sitemap) must come before content.
-		'@nuxtjs/i18n', // keep before @nuxtjs/seo
+		'@nuxtjs/color-mode',
 		'@nuxtjs/seo',
 		'@nuxt/content',
 
@@ -32,7 +29,6 @@ export default defineNuxtConfig({
 		'@nuxt/icon',
 		'@nuxt/image',
 		'@nuxt/ui',
-		'@nuxtjs/color-mode',
 		'@pinia/nuxt',
 		'@vueuse/nuxt',
 		'shadcn-nuxt',
@@ -41,11 +37,63 @@ export default defineNuxtConfig({
 	alias: {
 		'@lib': fileURLToPath(new URL('./app/lib', import.meta.url)),
 	},
-	css: ['~/assets/css/main.css'],
+	css: ['~/assets/css/main.css', 'animate.css', 'tippy.js/dist/tippy.css'],
+
+	colorMode: {
+		preference: 'dark',
+		fallback: 'dark',
+		classSuffix: '',
+	},
 
 	app: {
 		baseURL: process.env.NUXT_APP_BASE_URL || '/',
-		pageTransition: { name: 'page', mode: 'out-in' },
+		head: {
+			script: [
+				{
+					// Apply persisted accent theme before first paint to avoid a
+					// flash of the default accent, and migrate the legacy
+					// lye-store.darkMode flag into nuxt-color-mode storage.
+					innerHTML: `(function () {
+						try {
+							const s = JSON.parse(localStorage.getItem('lye-store') || '{}');
+							const h = document.documentElement;
+							if (s.darkMode !== undefined && !localStorage.getItem('nuxt-color-mode')) {
+								localStorage.setItem('nuxt-color-mode', s.darkMode ? 'dark' : 'light');
+							}
+							const isD = s.darkMode !== false;
+							const themes = {
+								1: { p: '#3f3f46', pf: '#ffffff', g: '#d8d4cb' },
+								2: { p: '#6d28d9', pf: '#ffffff', g: '#c4b5fd' },
+								3: { p: '#be185d', pf: '#ffffff', g: '#f9a8d4' },
+								4: { p: '#1d4ed8', pf: '#ffffff', g: '#93c5fd' },
+								5: { p: '#15803d', pf: '#ffffff', g: '#86efac' },
+								6: { p: '#a16207', pf: '#ffffff', g: '#fde047' }
+							};
+							const dark = {
+								1: { p: '#a1a1aa', pf: '#171815' },
+								2: { p: '#a78bfa', pf: '#171815' },
+								3: { p: '#f472b6', pf: '#171815' },
+								4: { p: '#60a5fa', pf: '#171815' },
+								5: { p: '#4ade80', pf: '#171815' },
+								6: { p: '#facc15', pf: '#171815' }
+							};
+							const t = themes[s.themeColor || 1] || themes[1];
+							const d = dark[s.themeColor || 1] || dark[1];
+							const accent = isD ? d.p : t.p;
+							const fg = isD ? d.pf : t.pf;
+							h.style.setProperty('--primary', accent);
+							h.style.setProperty('--primary-foreground', fg);
+							h.style.setProperty('--ring', accent);
+							h.style.setProperty('--sidebar-primary', accent);
+							h.style.setProperty('--sidebar-primary-foreground', fg);
+							h.style.setProperty('--sidebar-ring', accent);
+							h.style.setProperty('--chart-1', accent);
+							h.style.setProperty('--glow', t.g);
+						} catch (e) { }
+					})();`,
+				},
+			],
+		},
 	},
 
 	/* ------------------------------------------------------------------ */
@@ -56,10 +104,6 @@ export default defineNuxtConfig({
 			// Only auto-scan non-ui component directories.
 			// shadcn-nuxt handles app/components/ui via its own registration.
 			{ path: '~/components/layout', prefix: '' },
-			{ path: '~/components/auth', pathPrefix: false },
-			{ path: '~/components/admin', pathPrefix: false },
-			{ path: '~/components/checkout', pathPrefix: false },
-			{ path: '~/components/seller', pathPrefix: false },
 			'~/components',
 		],
 	},
@@ -73,13 +117,8 @@ export default defineNuxtConfig({
 	},
 
 	/* ------------------------------------------------------------------ */
-	/* UI, theme and fonts                                                */
+	/* UI and fonts                                                      */
 	/* ------------------------------------------------------------------ */
-	colorMode: {
-		preference: 'dark',
-		classSuffix: '',
-	},
-
 	icon: {
 		serverBundle: false,
 	},
@@ -102,18 +141,6 @@ export default defineNuxtConfig({
 		processCSSVariables: true,
 		families: [
 			{
-				name: 'Karla',
-				provider: 'npm',
-				global: true,
-				weights: [400, 700],
-			},
-			{
-				name: 'Inter',
-				provider: 'npm',
-				global: true,
-				weights: [400, 700],
-			},
-			{
 				name: 'DM Sans',
 				provider: 'google',
 				global: true,
@@ -125,31 +152,25 @@ export default defineNuxtConfig({
 				global: true,
 				weights: [500, 600, 700],
 			},
+			{
+				name: 'JetBrains Mono',
+				provider: 'google',
+				global: true,
+				weights: [400, 500, 700],
+			},
 		],
-	},
-
-	/* ------------------------------------------------------------------ */
-	/* i18n                                                               */
-	/* ------------------------------------------------------------------ */
-	i18n: {
-		locales: [
-			{ code: 'en', language: 'en-US', name: 'English', dir: 'ltr' },
-			{ code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl' },
-		],
-		defaultLocale: 'en',
-		strategy: 'prefix_except_default',
 	},
 
 	/* ------------------------------------------------------------------ */
 	/* SEO                                                                */
 	/* ------------------------------------------------------------------ */
 	site: {
-		url: process.env.NUXT_PUBLIC_SITE_URL || 'https://menow.now',
-		name: 'MeNow',
+		url: process.env.NUXT_PUBLIC_SITE_URL || 'https://softeng-islam.github.io/Lye.web/',
+		name: 'Lye.web',
 		description:
-			'E-commerce platform for buying and selling products online. Discover a wide range of products and enjoy a seamless shopping experience.',
+			'Lye.web is a modern, responsive lye calculator for soap makers. Plan recipes, calculate lye amounts, and analyze soap properties with precision and ease.',
 		defaultLocale: 'en',
-		trailingSlash: true,
+		trailingSlash: false,
 	},
 
 	ogImage: {
@@ -161,12 +182,7 @@ export default defineNuxtConfig({
 	/* ------------------------------------------------------------------ */
 	routeRules: {
 		'/': { prerender: true },
-		'/products/**': { swr: 3600, cache: { varies: ['accept'] } },
-		'/blog/**': { isr: false },
-		'/admin/**': { ssr: false, robots: false },
-		'/checkout': { ssr: false, robots: false },
 		'/api/**': { cors: true },
-		'/old-page': { redirect: '/new-page' },
 	},
 
 	/* ------------------------------------------------------------------ */
@@ -193,9 +209,10 @@ export default defineNuxtConfig({
 			if (!css || css.devSourcemap === undefined) return
 			const devSourcemap = css.devSourcemap
 			delete css.devSourcemap
-			const dev = (config.dev ??= {}) as {
-				sourcemap?: boolean | { js?: boolean; css?: boolean }
+			const mutable = config as {
+				dev?: { sourcemap?: boolean | { js?: boolean; css?: boolean } }
 			}
+			const dev = (mutable.dev ??= {})
 			dev.sourcemap =
 				dev.sourcemap === true
 					? { js: true, css: devSourcemap }
@@ -211,11 +228,5 @@ export default defineNuxtConfig({
 			primaryColor: z.string().default('#ababab'),
 			mode: z.enum(['light', 'dark']).default('light'),
 		}),
-	},
-
-	nitro: {
-		experimental: {
-			tasks: true,
-		},
 	},
 })

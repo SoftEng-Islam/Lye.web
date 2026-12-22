@@ -65,6 +65,8 @@
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 
+	--color-glow: var(--glow);
+
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -142,6 +144,14 @@
 
 	/* Radius */
 	--radius: 0.625rem;
+
+	/* Layout metrics (ported from legacy root.sass) */
+	--header-height: 4rem;
+	--router-view-top: var(--header-height);
+	--footer-height: 24rem;
+
+	/* Accent glow used on always-dark surfaces (preloader, CTAs) */
+	--glow: #d8d4cb;
 
 	/* Shadows */
 	--shadow-2xs: 0 1px 2px rgb(23 22 15 / 0.03);

@@ -1,10 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @import './tailwind.css';
 @import '@nuxt/ui';
 @import 'tw-animate-css';
-
-@custom-variant dark (&:is(.dark *));
 
 * {
 	box-sizing: border-box;
@@ -15,7 +11,7 @@ html {
 }
 
 ::selection {
-	@apply bg-emerald-500/40 text-white;
+	@apply bg-primary/40 text-primary-foreground;
 }
 
 @theme inline {
@@ -30,4 +26,386 @@ html {
 	body {
 		@apply bg-background text-foreground;
 	}
+}
+
+/* ============================================================
+   Tippy.js theme
+   ============================================================ */
+
+/* Needed for tippy.js */
+html {
+	--popper-theme-background-color: var(--popover);
+	--popper-theme-background-color-hover: var(--popover);
+	--popper-theme-text-color: var(--popover-foreground);
+	--popper-theme-border-width: 1px;
+	--popper-theme-border-style: solid;
+	--popper-theme-border-color: var(--border);
+	--popper-theme-border-radius: 6px;
+	--popper-theme-padding: 32px;
+	--popper-theme-box-shadow: 0 6px 30px -6px rgb(0 0 0 / 0.25);
+}
+
+.g-glass {
+	border: none;
+	backdrop-filter: blur(var(--glass-blur, 40px));
+	background-color: #0000;
+	box-shadow:
+		0 0 0 1px oklch(100% 0 0 / var(--glass-border-opacity, 20%)) inset,
+		0 0 0 2px oklch(0% 0 0 / 5%);
+	text-shadow: 0 1px oklch(0% 0 0 / var(--glass-text-shadow-opacity, 5%));
+}
+
+.tippy-box[data-animation='fade'][data-state='hidden'] {
+	opacity: 0;
+}
+
+[data-tippy-root] {
+	max-width: calc(100vw - 10px);
+}
+
+.tippy-box {
+	position: relative;
+	background-color: var(--popover);
+	color: var(--popover-foreground);
+	border-radius: 5px;
+	font-size: 14px;
+	line-height: 1.4;
+	white-space: normal;
+	outline: 0;
+	transition-property: transform, visibility, opacity;
+}
+
+.tippy-box[data-placement^='top'] > .tippy-arrow {
+	bottom: 0;
+}
+
+.tippy-box[data-placement^='top'] > .tippy-arrow:before {
+	bottom: -7px;
+	left: 0;
+	border-width: 8px 8px 0;
+	border-top-color: initial;
+	transform-origin: center top;
+}
+
+.tippy-box[data-placement^='bottom'] > .tippy-arrow {
+	top: 0;
+}
+
+.tippy-box[data-placement^='bottom'] > .tippy-arrow:before {
+	top: -7px;
+	left: 0;
+	border-width: 0 8px 8px;
+	border-bottom-color: initial;
+	transform-origin: center bottom;
+}
+
+.tippy-box[data-placement^='left'] > .tippy-arrow {
+	right: 0;
+}
+
+.tippy-box[data-placement^='left'] > .tippy-arrow:before {
+	border-width: 8px 0 8px 8px;
+	border-left-color: initial;
+	right: -7px;
+	transform-origin: center left;
+}
+
+.tippy-box[data-placement^='right'] > .tippy-arrow {
+	left: 0;
+}
+
+.tippy-box[data-placement^='right'] > .tippy-arrow:before {
+	left: -7px;
+	border-width: 8px 8px 8px 0;
+	border-right-color: initial;
+	transform-origin: center right;
+}
+
+.tippy-box[data-inertia][data-state='visible'] {
+	transition-timing-function: cubic-bezier(0.54, 1.5, 0.38, 1.11);
+}
+
+.tippy-arrow {
+	width: 20px;
+	height: 20px;
+	color: var(--popover);
+}
+
+.tippy-arrow:before {
+	content: '';
+	position: absolute;
+	border-color: transparent;
+	border-style: solid;
+}
+
+.tippy-content {
+	position: relative;
+	padding: 5px 9px;
+	z-index: 1;
+}
+
+/* ============================================================
+   perfect-scrollbar styles
+   ============================================================ */
+
+.ps {
+	overflow: hidden !important;
+	overflow-anchor: none;
+	-ms-overflow-style: none;
+	touch-action: auto;
+	-ms-touch-action: auto;
+}
+
+.ps__rail-x {
+	display: none;
+	opacity: 0;
+	transition:
+		background-color 0.2s linear,
+		opacity 0.2s linear;
+	height: 15px;
+	bottom: 0px;
+	position: absolute;
+}
+
+.ps__rail-y {
+	display: none;
+	opacity: 0;
+	transition:
+		background-color 0.2s linear,
+		opacity 0.2s linear;
+	width: 15px;
+	right: 0;
+	position: absolute;
+}
+
+.ps--active-x > .ps__rail-x,
+.ps--active-y > .ps__rail-y {
+	display: block;
+	background-color: transparent;
+}
+
+.ps:hover > .ps__rail-x,
+.ps:hover > .ps__rail-y,
+.ps--focus > .ps__rail-x,
+.ps--focus > .ps__rail-y,
+.ps--scrolling-x > .ps__rail-x,
+.ps--scrolling-y > .ps__rail-y {
+	opacity: 0.6;
+}
+
+.ps .ps__rail-x:hover,
+.ps .ps__rail-y:hover,
+.ps .ps__rail-x:focus,
+.ps .ps__rail-y:focus,
+.ps .ps__rail-x.ps--clicking,
+.ps .ps__rail-y.ps--clicking {
+	background-color: var(--muted);
+	opacity: 0.9;
+}
+
+.ps__thumb-x {
+	background-color: var(--primary);
+	border-radius: 6px;
+	transition:
+		background-color 0.2s linear,
+		height 0.2s ease-in-out;
+	height: 6px;
+	bottom: 2px;
+	position: absolute;
+}
+
+.ps__thumb-y {
+	background-color: var(--muted-foreground);
+	border-radius: 6px;
+	transition:
+		background-color 0.2s linear,
+		width 0.2s ease-in-out;
+	width: 6px;
+	right: 2px;
+	position: absolute;
+}
+
+.ps__rail-x:hover > .ps__thumb-x,
+.ps__rail-x:focus > .ps__thumb-x,
+.ps__rail-x.ps--clicking .ps__thumb-x {
+	background-color: var(--primary);
+	height: 11px;
+}
+
+.ps__rail-y:hover > .ps__thumb-y,
+.ps__rail-y:focus > .ps__thumb-y,
+.ps__rail-y.ps--clicking .ps__thumb-y {
+	background-color: var(--muted-foreground);
+	width: 11px;
+}
+
+@supports (-ms-overflow-style: none) {
+	.ps {
+		overflow: auto !important;
+	}
+}
+
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+	.ps {
+		overflow: auto !important;
+	}
+}
+
+/* ============================================================
+   Calculator view styles
+   ============================================================ */
+
+.calculator-view {
+	background: var(--muted);
+}
+
+.dark .calculator-view {
+	background: var(--background);
+}
+
+.lye-container {
+	@apply grid w-full gap-8 items-stretch justify-center;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	min-height: auto;
+}
+
+@media (max-width: 360px) {
+	.lye-container {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+}
+
+.dark .lye-container .lyeWidget {
+	background-color: var(--card);
+}
+
+.lye-container .lyeWidget {
+	background-color: var(--card);
+	@apply border-white/10 relative shadow-2xl w-full h-full px-4 pb-6 pt-10 rounded-3xl flex flex-col gap-4 border;
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lye-container .lyeWidget:hover {
+	@apply border-white/20 dark:border-white/10;
+	transform: translateY(-6px) scale(1.01);
+}
+
+.lye-container .lyeWidget .lye-head {
+	@apply absolute z-10 px-5 flex items-center justify-between -top-5 left-1/2 -translate-x-1/2 w-[90%] h-11 rounded-2xl shadow-lg;
+}
+
+.lye-container .lyeWidget .lye-head span.lye-label {
+	@apply text-white font-bold tracking-wide text-sm;
+}
+
+.lye-container .lyeWidget .lye-head button.lye-help {
+	@apply w-6 h-6 rounded-lg flex items-center justify-center text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-all;
+}
+
+.main-padding-x {
+	@apply px-8;
+}
+
+.feature-card {
+	@apply relative;
+}
+
+/* ============================================================
+   Animate.css classes used by page/section transitions
+   ============================================================ */
+@keyframes fadeInLeft {
+	from {
+		opacity: 0;
+		transform: translate3d(-100%, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes fadeOutRight {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translate3d(100%, 0, 0);
+	}
+}
+
+@keyframes fadeInRight {
+	from {
+		opacity: 0;
+		transform: translate3d(100%, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes fadeOutLeft {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translate3d(-100%, 0, 0);
+	}
+}
+
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translate3d(0, -100%, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes zoomIn {
+	from {
+		opacity: 0;
+		transform: scale3d(0.3, 0.3, 0.3);
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.animate__animated {
+	animation-duration: 1s;
+	animation-fill-mode: both;
+}
+
+.animate__faster {
+	animation-duration: 500ms;
+}
+
+.animate__fadeInLeft {
+	animation-name: fadeInLeft;
+}
+
+.animate__fadeOutRight {
+	animation-name: fadeOutRight;
+}
+
+.animate__fadeInRight {
+	animation-name: fadeInRight;
+}
+
+.animate__fadeOutLeft {
+	animation-name: fadeOutLeft;
+}
+
+.animate__fadeInDown {
+	animation-name: fadeInDown;
+}
+
+.animate__zoomIn {
+	animation-name: zoomIn;
 }

@@ -2,47 +2,23 @@
   pkgs,
   lib,
   config,
-  inputs,
   ...
 }:
-
 {
-  # https://devenv.sh/basics/
-  env.GREET = "devenv";
+  # devenv.sh/packages/
+  packages = [ pkgs.pnpm ];
 
-  # https://devenv.sh/packages/
-  packages = with pkgs; [
-    git
-    pnpm
-    sqlite
-    pkgs.gnumake
-    pkgs.gcc
-    pkgs.python3
-    openssl
-    postgresql # gives you the psql client
-  ];
+  # Nuxt is not available as a Nix package; install it as a project dependency with pnpm.
 
-  # https://devenv.sh/languages/
-  languages.javascript.enable = true;
-  languages.javascript.corepack.enable = true;
-  languages.javascript.lsp.enable = true;
-  languages.javascript.nodejs.enable = true;
-  languages.javascript.pnpm.enable = true;
-
-  dotenv.enable = true;
-  dotenv.disableHint = true;
-
-  services.postgres = {
-    enable = true;
-    listen_addresses = "127.0.0.1"; # TCP, so pg/Drizzle can connect with a URL
-    initialDatabases = [ { name = "lye"; } ];
+  # devenv.sh/languages/
+  languages = {
+    typescript.enable = true;
   };
 
-  # https://devenv.sh/basics/
-  enterShell = ''
-    git --version # Use packages
-    echo "hello Dev"
-  '';
+  # devenv.sh/services/
+  services = {
+    postgres.enable = true;
+  };
 
   # See full reference at https://devenv.sh/reference/options/
 }

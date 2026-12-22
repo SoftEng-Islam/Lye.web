@@ -24,3 +24,14 @@ logs
 !.env.example
 
 client_secret*.json
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
