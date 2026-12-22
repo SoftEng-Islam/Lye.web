@@ -1,14 +1,52 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import MobileMenuContent from './MobileMenuContent.vue'
 
 const isOpen = ref(false)
+const triggerRef = ref<HTMLButtonElement | null>(null)
+const menuRef = ref<HTMLElement | null>(null)
 
-// Prevent body scroll when menu is open
-watch(isOpen, (val) => {
+const onKeydown = (e: KeyboardEvent) => {
+	if (e.key === 'Escape') {
+		isOpen.value = false
+		return
+	}
+	if (e.key === 'Tab' && menuRef.value) {
+		const focusables = menuRef.value.querySelectorAll<HTMLElement>(
+			'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+		)
+		if (!focusables.length) return
+		const first = focusables[0]!
+		const last = focusables[focusables.length - 1]!
+		if (e.shiftKey && document.activeElement === first) {
+			e.preventDefault()
+			last.focus()
+		} else if (!e.shiftKey && document.activeElement === last) {
+			e.preventDefault()
+			first.focus()
+		}
+	}
+}
+
+// Prevent body scroll when menu is open + manage focus
+watch(isOpen, async (val) => {
+	if (!import.meta.client) return
+	if (val) {
+		document.body.style.overflow = 'hidden'
+		window.addEventListener('keydown', onKeydown)
+		await nextTick()
+		menuRef.value?.querySelector<HTMLElement>('a[href], button')?.focus()
+	} else {
+		document.body.style.overflow = ''
+		window.removeEventListener('keydown', onKeydown)
+		triggerRef.value?.focus()
+	}
+})
+
+onBeforeUnmount(() => {
 	if (import.meta.client) {
-		if (val) document.body.style.overflow = 'hidden'
-		else document.body.style.overflow = ''
+		window.removeEventListener('keydown', onKeydown)
+		document.body.style.overflow = ''
 	}
 })
 </script>
@@ -17,11 +55,12 @@ watch(isOpen, (val) => {
 	<div class="flex">
 		<!-- Trigger Button -->
 		<button
+			ref="triggerRef"
 			@click="isOpen = true"
 			:aria-expanded="isOpen"
 			aria-controls="mobile-nav-menu"
-			aria-label="Open navigation menu"
-			class="lg:hidden w-10 h-10 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center gap-1.5 transition-all hover:bg-black/10 dark:hover:bg-white/10 group"
+			:aria-label="isOpen ? 'Close navigation menu' : 'Open navigation menu'"
+			class="lg:hidden w-10 h-10 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center gap-1.5 transition-all hover:bg-black/10 dark:hover:bg-white/10 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
 		>
 			<div
 				class="w-5 h-0.5 bg-zinc-600 dark:bg-zinc-300 rounded-full transition-all"
@@ -52,6 +91,7 @@ watch(isOpen, (val) => {
 						<div
 							v-if="isOpen"
 							id="mobile-nav-menu"
+							ref="menuRef"
 							role="dialog"
 							aria-modal="true"
 							aria-label="Navigation menu"

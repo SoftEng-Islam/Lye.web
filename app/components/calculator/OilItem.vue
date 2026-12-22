@@ -26,7 +26,8 @@ const SetOilWeight = (nameOfOil: string) => {
 		<!-- remove Oil -->
 		<button
 			type="button"
-			class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-inner"
+			:aria-label="`Remove ${props.oil.Name}`"
+			class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60"
 			@click="RemoveThisOil(props.oil)"
 		>
 			<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,13 +54,15 @@ const SetOilWeight = (nameOfOil: string) => {
 					class="w-16 px-2 py-1.5 outline-none bg-transparent text-sm font-black text-emerald-600 dark:text-emerald-400 text-center"
 					type="number"
 					maxlength="3"
-					name="oilWeight"
+					:name="`weight-${props.oil.Name}`"
+					:aria-label="`Weight of ${props.oil.Name}`"
 					v-model="weightOfOil"
 					@input="SetOilWeight(props.oil.Name)"
 				/>
 				<select
 					class="bg-transparent text-[10px] font-bold text-zinc-500 outline-none pr-2 appearance-none cursor-pointer hover:text-zinc-700 dark:hover:text-zinc-300"
-					:name="props.oil.Name"
+					:name="`unit-${props.oil.Name}`"
+					:aria-label="`Weight unit for ${props.oil.Name}`"
 				>
 					<option value="Gram">g</option>
 					<option value="Kilo">kg</option>

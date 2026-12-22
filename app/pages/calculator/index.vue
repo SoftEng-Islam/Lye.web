@@ -39,5 +39,7 @@ useSeoMeta({
 				<CalculatorSoapProperties key="soap-props" />
 			</TransitionGroup>
 		</main>
+
+		<CalculatorSubmitPrint class="main-padding-x mt-8" />
 	</div>
 </template>

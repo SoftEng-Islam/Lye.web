@@ -66,6 +66,7 @@ const toggleFAQ = (index: number) => {
 				>
 					<button
 						@click="toggleFAQ(index)"
+						:aria-expanded="faq.isOpen"
 						class="w-full text-left p-4 px-8 flex items-center justify-between group transition-all"
 						:class="{ 'rounded-b-none border-b-transparent shadow-xl': faq.isOpen }"
 					>
