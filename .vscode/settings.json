@@ -1,0 +1,37 @@
+{
+	"workbench.colorCustomizations": {
+		"activityBar.background": "#1E1E5C",
+		"titleBar.activeBackground": "#2A2A81",
+		"titleBar.activeForeground": "#FCFCFE",
+		"titleBar.inactiveBackground": "#1E1E5C",
+		"titleBar.inactiveForeground": "#FCFCFE",
+		"statusBar.background": "#1E1E5C",
+		"statusBar.foreground": "#FCFCFE",
+		"statusBar.debuggingBackground": "#1E1E5C",
+		"statusBar.debuggingForeground": "#FCFCFE",
+		"statusBar.noFolderBackground": "#1E1E5C",
+		"statusBar.noFolderForeground": "#FCFCFE",
+	},
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"[vue]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"eslint.useFlatConfig": true,
+	"nixEnvSelector.suggestion": false,
+	"cSpell.words": ["nuxtjs", "reka", "shadcn", "unhead", "vueuse", "العربية"],
+	"files.associations": {
+		"*.css": "tailwindcss",
+	},
+	"editor.quickSuggestions": {
+		"strings": "on",
+	},
+	"tailwindCSS.classAttributes": ["class", "ui"],
+	"tailwindCSS.classFunctions": ["defineAppConfig"],
+}

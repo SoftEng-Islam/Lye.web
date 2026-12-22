@@ -1,0 +1,7 @@
+# Enable SSR for the application
+ssr=true
+
+# Configuration for `@nuxt/devtools` module
+devtools.enabled=true
+
+setups.@nuxtjs/better-auth="0.3.13"
