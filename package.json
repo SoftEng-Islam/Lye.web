@@ -2,6 +2,7 @@
 	"name": "lye",
 	"type": "module",
 	"private": true,
+	"author": "Islam Ahmed <softeng.islam@gmail.com> (https://softeng-islam.github.io/portfolio)",
 	"scripts": {
 		"build": "nuxt build",
 		"dev": "nuxt dev",

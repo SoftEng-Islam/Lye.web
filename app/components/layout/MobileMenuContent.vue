@@ -56,6 +56,14 @@ const emit = defineEmits(['close'])
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 				</svg>
 			</NuxtLink>
+
+			<NuxtLink to="/about" class="mobile-nav-link" @click="emit('close')">
+				<span class="icon">👤</span>
+				<span class="label">About Us</span>
+				<svg class="w-5 h-5 ml-auto opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+				</svg>
+			</NuxtLink>
 		</nav>
 
 		<!-- Bottom Settings -->

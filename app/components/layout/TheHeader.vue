@@ -9,21 +9,21 @@ import GetStartedButton from './GetStartedButton.vue'
 
 <template>
 	<header
-		class="fixed z-50 w-full top-0 left-0 h-(--header-height) backdrop-blur-2xl bg-white/70 dark:bg-zinc-950/70 border-b border-black/5 dark:border-white/5 px-4 md:px-8 flex items-center transition-all duration-500 shadow-[0_1px_30px_rgba(0,0,0,0.03)] dark:shadow-none"
+		class="fixed z-50 w-full top-0 left-0 h-(--header-height) backdrop-blur-2xl bg-white/70 dark:bg-zinc-950/70 border-b border-black/5 dark:border-white/5 px-4 md:px-8 grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-500 shadow-[0_1px_30px_rgba(0,0,0,0.03)] dark:shadow-none"
 	>
 		<!-- Glass Highlight Top -->
 		<div class="absolute top-0 left-0 w-full h-px bg-white/40 dark:bg-white/5 z-0" />
 
 		<!-- Column 1: Logo -->
-		<div class="flex items-center h-full">
+		<div class="flex items-center h-full justify-self-start">
 			<LyeLogo />
 		</div>
 
-		<!-- Column 2: Nav (Desktop only) -->
+		<!-- Column 2: Nav (Desktop only) — auto column keeps it truly centered -->
 		<DesktopNavigation />
 
 		<!-- Column 3: Controls -->
-		<div class="ml-auto flex items-center justify-end gap-3">
+		<div class="flex items-center justify-end gap-3 justify-self-end">
 			<!-- Theme Section -->
 			<div
 				class="hidden lg:flex items-center gap-4 py-1.5 px-3 rounded-full bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 min-w-[310px] justify-center"

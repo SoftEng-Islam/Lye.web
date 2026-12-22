@@ -44,3 +44,10 @@ git clone https://github.com/SoftEng‑Islam/Lye.web.git
 cd Lye.web
 devenv shell
 pnpm install && pnpm run dev
+```
+
+---
+
+## 👤 Credits
+
+Built by **[Islam Ahmed](https://x.com/SoftEng_Islam)** ([@softeng](https://github.com/SoftEng-Islam)) — Full-Stack Web Developer, UI/UX Designer & Tech Creator. [Portfolio](https://softeng-islam.github.io/portfolio) · [LinkedIn](https://www.linkedin.com/in/softeng-islam/)
