@@ -11,50 +11,49 @@ import {
 	Landmark,
 	Smartphone,
 	Wallet,
-} from 'lucide-vue-next'
-import type { Component } from 'vue'
+} from "lucide-vue-next";
+import type { Component } from "vue";
 
-const { support } = useAppConfig()
+const { support } = useAppConfig();
 
 useSeoMeta({
-	title: 'Support Lye.web',
+	title: "Support Lye.web",
 	description:
-		'Support the development of Lye.web — the free lye calculator for cold process soap makers. Choose your preferred payout method.',
-	ogTitle: 'Support Lye.web',
+		"Support the development of Lye.web — the free lye calculator for cold process soap makers. Choose your preferred payout method.",
+	ogTitle: "Support Lye.web",
 	ogDescription:
-		'Help keep Lye.web free — support via PayPal, crypto, bank transfer, and more.',
-})
+		"Help keep Lye.web free — support via PayPal, crypto, bank transfer, and more.",
+});
 
 const iconMap: Record<string, Component> = {
 	paypal: CreditCard,
 	kofi: Coffee,
-	'buymeacoffee': Coffee,
+	buymeacoffee: Coffee,
 	patreon: Heart,
-	'github-sponsors': Globe,
+	"github-sponsors": Globe,
 	wise: Globe,
 	revolut: Smartphone,
 	cashapp: Banknote,
 	venmo: Banknote,
-	'bank-transfer': Landmark,
-	'vodafone-cash': Smartphone,
+	"bank-transfer": Landmark,
+	"vodafone-cash": Smartphone,
 	stripe: CreditCard,
-}
+};
 
 function iconFor(id: string): Component {
-	return iconMap[id] ?? Wallet
+	return iconMap[id] ?? Wallet;
 }
 
-const copiedId = ref<string | null>(null)
+const copiedId = ref<string | null>(null);
 
 async function copyAddress(id: string, address: string) {
 	try {
-		await navigator.clipboard.writeText(address)
-		copiedId.value = id
+		await navigator.clipboard.writeText(address);
+		copiedId.value = id;
 		setTimeout(() => {
-			copiedId.value = null
-		}, 2000)
-	}
-	catch {
+			copiedId.value = null;
+		}, 2000);
+	} catch {
 		// clipboard unavailable
 	}
 }
@@ -63,9 +62,7 @@ async function copyAddress(id: string, address: string) {
 <template>
 	<div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
 		<header class="text-center">
-			<h1 class="text-3xl font-bold sm:text-4xl">
-				Support Lye.web
-			</h1>
+			<h1 class="text-3xl font-bold sm:text-4xl">Support Lye.web</h1>
 			<p class="mx-auto mt-4 max-w-2xl text-zinc-600 dark:text-zinc-400">
 				Lye.web is free, open source, and maintained in my spare time.
 				If it saves you time in the soap room, consider supporting its
@@ -74,9 +71,7 @@ async function copyAddress(id: string, address: string) {
 		</header>
 
 		<section class="mt-10">
-			<h2 class="text-xl font-semibold">
-				Payout Methods
-			</h2>
+			<h2 class="text-xl font-semibold">Payout Methods</h2>
 			<div class="mt-5 grid gap-4 sm:grid-cols-2">
 				<div
 					v-for="method in support.methods"
@@ -84,14 +79,21 @@ async function copyAddress(id: string, address: string) {
 					class="flex flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
 				>
 					<div class="flex items-center gap-3">
-						<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-							<component :is="iconFor(method.id)" class="h-5 w-5" />
+						<span
+							class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+						>
+							<component
+								:is="iconFor(method.id)"
+								class="h-5 w-5"
+							/>
 						</span>
 						<h3 class="font-semibold">
 							{{ method.name }}
 						</h3>
 					</div>
-					<p class="mt-3 flex-1 text-sm text-zinc-600 dark:text-zinc-400">
+					<p
+						class="mt-3 flex-1 text-sm text-zinc-600 dark:text-zinc-400"
+					>
 						{{ method.description }}
 					</p>
 					<div class="mt-4">
@@ -122,12 +124,10 @@ async function copyAddress(id: string, address: string) {
 		</section>
 
 		<section class="mt-12">
-			<h2 class="text-xl font-semibold">
-				Cryptocurrency
-			</h2>
+			<h2 class="text-xl font-semibold">Cryptocurrency</h2>
 			<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-				Send crypto directly to one of these wallets. Always double-check
-				the network before sending.
+				Send crypto directly to one of these wallets. Always
+				double-check the network before sending.
 			</p>
 			<div class="mt-5 grid gap-4 sm:grid-cols-2">
 				<div
@@ -136,7 +136,9 @@ async function copyAddress(id: string, address: string) {
 					class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
 				>
 					<div class="flex items-center gap-3">
-						<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+						<span
+							class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400"
+						>
 							<Bitcoin class="h-5 w-5" />
 						</span>
 						<div>
@@ -151,7 +153,9 @@ async function copyAddress(id: string, address: string) {
 					<div class="mt-4">
 						<template v-if="coin.address">
 							<div class="flex items-center gap-2">
-								<code class="min-w-0 flex-1 truncate rounded-xl bg-zinc-100 px-3 py-2 font-mono text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
+								<code
+									class="min-w-0 flex-1 truncate rounded-xl bg-zinc-100 px-3 py-2 font-mono text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+								>
 									{{ coin.address }}
 								</code>
 								<button
@@ -160,7 +164,10 @@ async function copyAddress(id: string, address: string) {
 									:aria-label="`Copy ${coin.name} address`"
 									@click="copyAddress(coin.id, coin.address)"
 								>
-									<Check v-if="copiedId === coin.id" class="h-4 w-4 text-emerald-500" />
+									<Check
+										v-if="copiedId === coin.id"
+										class="h-4 w-4 text-emerald-500"
+									/>
 									<Copy v-else class="h-4 w-4" />
 								</button>
 							</div>
@@ -176,10 +183,15 @@ async function copyAddress(id: string, address: string) {
 			</div>
 		</section>
 
-		<footer class="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+		<footer
+			class="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400"
+		>
 			<p>
 				Thank you for supporting Lye.web. Questions?
-				<NuxtLink to="/contact" class="font-medium text-primary hover:underline">
+				<NuxtLink
+					to="/contact"
+					class="font-medium text-primary hover:underline"
+				>
 					Get in touch
 				</NuxtLink>
 			</p>
